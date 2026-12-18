@@ -344,14 +344,15 @@ svg.bodymap [data-reg]:hover rect,svg.bodymap [data-reg]:hover ellipse{stroke:va
 .sidefoot svg{width:13px;height:13px}
 .credit{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:12px}
 .credit svg{width:14px;height:14px;color:var(--ac)}
-.credit.side{color:var(--side-tx);margin:4px 4px 0;padding:9px 12px;border-radius:12px;background:var(--side-hl);opacity:.9}
-.credit.side:hover{opacity:1;background:rgba(255,255,255,.12)}
+.credit.credit-side{color:var(--side-tx);margin:4px 4px 0;padding:9px 12px;border-radius:12px;background:var(--side-hl);opacity:.9}
+.credit.credit-side:hover{opacity:1;background:rgba(255,255,255,.12)}
 .creditcard{display:flex;gap:14px;align-items:center;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh)}
 .creditcard>svg{width:26px;height:26px;color:var(--ac);flex:none}
 .helpcard{border-color:var(--ac);background:linear-gradient(180deg,var(--ac-t),var(--sf) 70%)}
 .print-doc .bgrid{grid-template-columns:1fr 1fr}.print-doc .sumbox{background:#EEF3EF}
 @media (max-width:1180px){.g6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.creditcard{flex-wrap:wrap}.waterbox{flex-direction:column;align-items:stretch}.glass{margin:0 auto}}
+.repbody{overflow-x:auto;-webkit-overflow-scrolling:touch}.repbody table{min-width:520px}.bsec{overflow-x:auto}
 </style></head>
 <body><div id="root"></div>
 <noscript>Ebbwell needs JavaScript turned on.</noscript>
@@ -1854,7 +1855,7 @@ function shellHTML() {
   navFor(); const st = S.settings;
   return `<div class="app"><aside class="side" id="side">
     <div class="brand"><div class="logo">${st.logo ? `<img src="${st.logo}" alt="">` : ic('leaf')}</div><div><div class="nm">Ebbwell</div><div class="sub">${st.name ? esc(st.name) : t('Symptom tracker')}</div></div></div>
-    <nav class="nav">${NAV.map(([g, items]) => `<div class="navsec">${t(g)}</div>${items.map(([r, l, i]) => `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t(l)}</span><span class="cnt hide"></span>${demoLocked(r) ? `<span style="margin-inline-start:auto;opacity:.75;display:inline-flex">${ic('lock')}</span>` : ''}</a>`).join('')}`).join('')}${DEMO ? `<a href="#/unlock" data-r="unlock" style="margin-top:12px;background:var(--ac);color:var(--on-ac);font-weight:800">${ic('zap')}<span>${t('Unlock full version')}</span></a>` : ''}</nav><div class="sidefoot">${ic('lock')}<span>${t('Private · offline · on this device')}</span></div>${creditHTML('side')}
+    <nav class="nav">${NAV.map(([g, items]) => `<div class="navsec">${t(g)}</div>${items.map(([r, l, i]) => `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t(l)}</span><span class="cnt hide"></span>${demoLocked(r) ? `<span style="margin-inline-start:auto;opacity:.75;display:inline-flex">${ic('lock')}</span>` : ''}</a>`).join('')}`).join('')}${DEMO ? `<a href="#/unlock" data-r="unlock" style="margin-top:12px;background:var(--ac);color:var(--on-ac);font-weight:800">${ic('zap')}<span>${t('Unlock full version')}</span></a>` : ''}</nav><div class="sidefoot">${ic('lock')}<span>${t('Private · offline · on this device')}</span></div>${creditHTML('credit-side')}
   </aside>
   <div class="main"><div class="stripe"></div><header class="top"><button class="btn icon ghost burger" data-burger aria-label="${t('Menu')}">${ic('burger')}</button><div class="ttl" id="ttl"></div><span class="saved hide" id="savedInd"></span><button class="btn sm ghost" data-cmdk title="Ctrl+K">${ic('search')}<span class="kbd">Ctrl K</span></button><select class="in sm" style="width:auto" data-lang>${LANGS.map(([k, l]) => `<option value="${k}" ${k === st.lang ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn icon" data-theme-t aria-label="${t('Theme')}">${ic(st.theme === 'dark' ? 'sun' : 'moon')}</button></header>
   <main class="content" id="view"></main></div></div>`;
